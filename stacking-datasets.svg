@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="460" viewBox="0 0 1140 460">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+      .header-d1 { fill: #1d4ed8; }
+      .header-d2 { fill: #7c3aed; }
+      .header-mid { fill: #334155; }
+      .header-out { fill: #047857; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #94a3b8; }
+      .th { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .td { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; fill: #e2e8f0; }
+      .td-idx { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 13px; fill: #94a3b8; }
+      .td-dup { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #fbbf24; }
+      .code-pill { fill: #1e293b; stroke: #3b82f6; stroke-width: 1.5; }
+      .code-text { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 600; fill: #93c5fd; }
+      .row-line { stroke: #334155; stroke-width: 1; }
+      .row-dup { fill: #451a03; opacity: 0.5; }
+      .row-ok { fill: #064e3b; opacity: 0.28; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; fill: #fef3c7; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1140" height="460" rx="16"/>
+
+  <!-- Title -->
+  <text class="title" x="36" y="42">Stacking Datasets with pd.concat() &amp; drop_duplicates()</text>
+  <text class="subtitle" x="36" y="64">Combine rows vertically from two tables, reset the index, then remove exact duplicate rows</text>
+
+  <!-- LEFT: data1 -->
+  <rect class="card" x="36" y="92" width="245" height="132" rx="12"/>
+  <path d="M36 104 a12 12 0 0 1 12 -12 h221 a12 12 0 0 1 12 12 v24 h-245 z" class="header-d1"/>
+  <text class="th" x="52" y="114">df1 (data1)</text>
+  <rect x="37" y="128" width="243" height="28" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="54" y="147">name</text>
+  <text class="th" x="190" y="147">score</text>
+  <line class="row-line" x1="37" y1="156" x2="280" y2="156"/>
+  <text class="td" x="54" y="179">"Alice"</text>
+  <text class="td" x="198" y="179">85</text>
+  <line class="row-line" x1="37" y1="190" x2="280" y2="190"/>
+  <text class="td" x="54" y="213">"Bob"</text>
+  <text class="td" x="198" y="213">90</text>
+
+  <!-- LEFT: data2 -->
+  <rect class="card" x="36" y="244" width="245" height="132" rx="12"/>
+  <path d="M36 256 a12 12 0 0 1 12 -12 h221 a12 12 0 0 1 12 12 v24 h-245 z" class="header-d2"/>
+  <text class="th" x="52" y="266">df2 (data2)</text>
+  <rect x="37" y="280" width="243" height="28" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="54" y="299">name</text>
+  <text class="th" x="190" y="299">score</text>
+  <line class="row-line" x1="37" y1="308" x2="280" y2="308"/>
+  <rect class="row-dup" x="37" y="308" width="243" height="34"/>
+  <text class="td-dup" x="54" y="331">"Bob"</text>
+  <text class="td-dup" x="198" y="331">90</text>
+  <line class="row-line" x1="37" y1="342" x2="280" y2="342"/>
+  <text class="td" x="54" y="365">"Charlie"</text>
+  <text class="td" x="198" y="365">78</text>
+
+  <!-- ARROW 1: concat -->
+  <path d="M281 158 L322 158 L322 232 L386 232" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M281 310 L322 310 L322 232" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+  <rect class="code-pill" x="296" y="198" width="90" height="26" rx="13"/>
+  <text class="code-text" x="341" y="215" text-anchor="middle">pd.concat</text>
+
+  <!-- MIDDLE: Stacked DataFrame -->
+  <rect class="card" x="396" y="122" width="320" height="218" rx="12"/>
+  <path d="M396 134 a12 12 0 0 1 12 -12 h296 a12 12 0 0 1 12 12 v26 h-320 z" class="header-mid"/>
+  <text class="th" x="412" y="146">Stacked (4 rows)</text>
+  <rect x="397" y="160" width="318" height="28" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="412" y="179">idx</text>
+  <text class="th" x="462" y="179">name</text>
+  <text class="th" x="572" y="179">score</text>
+
+  <line class="row-line" x1="397" y1="188" x2="715" y2="188"/>
+  <text class="td-idx" x="418" y="213">0</text>
+  <text class="td" x="462" y="213">"Alice"</text>
+  <text class="td" x="580" y="213">85</text>
+
+  <line class="row-line" x1="397" y1="226" x2="715" y2="226"/>
+  <text class="td-idx" x="418" y="251">1</text>
+  <text class="td" x="462" y="251">"Bob"</text>
+  <text class="td" x="580" y="251">90</text>
+
+  <line class="row-line" x1="397" y1="264" x2="715" y2="264"/>
+  <rect class="row-dup" x="397" y="264" width="318" height="38"/>
+  <text class="td-idx" x="418" y="289">2</text>
+  <text class="td-dup" x="462" y="289">"Bob"</text>
+  <text class="td-dup" x="580" y="289">90</text>
+  <rect x="635" y="273" width="68" height="20" rx="10" fill="#92400e"/>
+  <text class="badge-text" x="669" y="287" text-anchor="middle">Duplicate</text>
+
+  <line class="row-line" x1="397" y1="302" x2="715" y2="302"/>
+  <text class="td-idx" x="418" y="327">3</text>
+  <text class="td" x="462" y="327">"Charlie"</text>
+  <text class="td" x="580" y="327">78</text>
+
+  <!-- ARROW 2: drop_duplicates -->
+  <line x1="716" y1="232" x2="832" y2="232" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <rect x="720" y="198" width="114" height="26" rx="13" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text class="code-text" x="777" y="215" text-anchor="middle" fill="#6ee7b7" font-size="11">drop_duplicates</text>
+
+  <!-- RIGHT: Final Clean DataFrame -->
+  <rect class="card" x="842" y="142" width="262" height="180" rx="12"/>
+  <path d="M842 154 a12 12 0 0 1 12 -12 h238 a12 12 0 0 1 12 12 v26 h-262 z" class="header-out"/>
+  <text class="th" x="858" y="166">Unique Result (3 rows)</text>
+  <rect x="843" y="180" width="260" height="28" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="862" y="199">name</text>
+  <text class="th" x="1005" y="199">score</text>
+
+  <line class="row-line" x1="843" y1="208" x2="1103" y2="208"/>
+  <rect class="row-ok" x="843" y="208" width="260" height="37"/>
+  <text class="td" x="862" y="232">"Alice"</text>
+  <text class="td" x="1014" y="232">85</text>
+
+  <line class="row-line" x1="843" y1="245" x2="1103" y2="245"/>
+  <rect class="row-ok" x="843" y="245" width="260" height="37"/>
+  <text class="td" x="862" y="269">"Bob"</text>
+  <text class="td" x="1014" y="269">90</text>
+
+  <line class="row-line" x1="843" y1="282" x2="1103" y2="282"/>
+  <rect class="row-ok" x="843" y="282" width="260" height="39"/>
+  <text class="td" x="862" y="306">"Charlie"</text>
+  <text class="td" x="1014" y="306">78</text>
+
+  <!-- SUMMARY PILLS AT BOTTOM -->
+  <rect x="36" y="396" width="350" height="42" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+  <text class="td" x="60" y="422">total_rows_before_dedup: <tspan font-weight="700" fill="#60a5fa">4</tspan></text>
+
+  <rect x="410" y="396" width="270" height="42" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text class="td" x="434" y="422">unique_rows: <tspan font-weight="700" fill="#34d399">3</tspan></text>
+
+  <rect x="704" y="396" width="400" height="42" rx="10" fill="#1e293b" stroke="#7c3aed" stroke-width="1.5"/>
+  <text class="td" x="728" y="422">combined_data: <tspan font-weight="700" fill="#c4b5fd">3 clean records</tspan></text>
+</svg>

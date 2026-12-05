@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 12; }
+      .header-orders { fill: #1d4ed8; }
+      .header-products { fill: #0f766e; }
+      .header-merged { fill: #334155; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #94a3b8; letter-spacing: 0.5px; }
+      .th { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #f8fafc; }
+      .td { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; fill: #e2e8f0; }
+      .td-key { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #60a5fa; }
+      .td-key-warn { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #fbbf24; }
+      .td-nan { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #f87171; }
+      .td-rev { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #34d399; }
+      .code-pill { fill: #1e293b; stroke: #3b82f6; stroke-width: 1.5; }
+      .code-text { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 600; fill: #93c5fd; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .row-line { stroke: #334155; stroke-width: 1; }
+      .row-warn { fill: #451a03; opacity: 0.45; }
+      .row-ok { fill: #064e3b; opacity: 0.28; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1100" height="620" rx="16"/>
+
+  <!-- Top Title -->
+  <text class="title" x="40" y="44">Left Merge on "product_id"</text>
+  <text class="subtitle" x="40" y="66">Keep all rows from orders, attach matching product details, and spot unmatched items (NaN)</text>
+
+  <!-- LEFT TABLE: orders -->
+  <rect class="card" x="40" y="88" width="460" height="170" rx="12"/>
+  <path d="M40 100 a12 12 0 0 1 12 -12 h436 a12 12 0 0 1 12 12 v26 h-460 z" class="header-orders"/>
+  <text class="th" x="58" y="112">orders (Left Table)</text>
+
+  <!-- orders column headers -->
+  <rect x="41" y="126" width="458" height="32" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="62" y="147">order_id</text>
+  <text class="th" x="215" y="147" fill="#93c5fd">product_id *</text>
+  <text class="th" x="395" y="147">qty</text>
+
+  <!-- orders rows -->
+  <line class="row-line" x1="41" y1="158" x2="499" y2="158"/>
+  <text class="td" x="85" y="182">1</text>
+  <text class="td-key" x="245" y="182">"P1"</text>
+  <text class="td" x="405" y="182">2</text>
+
+  <line class="row-line" x1="41" y1="192" x2="499" y2="192"/>
+  <text class="td" x="85" y="216">2</text>
+  <text class="td-key" x="245" y="216">"P2"</text>
+  <text class="td" x="405" y="216">1</text>
+
+  <line class="row-line" x1="41" y1="226" x2="499" y2="226"/>
+  <rect class="row-warn" x="41" y="226" width="458" height="31" rx="0"/>
+  <text class="td" x="85" y="248">3</text>
+  <text class="td-key-warn" x="245" y="248">"P9"</text>
+  <text class="td" x="405" y="248">3</text>
+
+  <!-- RIGHT TABLE: products -->
+  <rect class="card" x="560" y="88" width="500" height="170" rx="12"/>
+  <path d="M560 100 a12 12 0 0 1 12 -12 h476 a12 12 0 0 1 12 12 v26 h-500 z" class="header-products"/>
+  <text class="th" x="578" y="112">products (Right Table)</text>
+
+  <!-- products column headers -->
+  <rect x="561" y="126" width="498" height="32" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="582" y="147" fill="#5eead4">product_id *</text>
+  <text class="th" x="765" y="147">name</text>
+  <text class="th" x="935" y="147">price</text>
+
+  <!-- products rows -->
+  <line class="row-line" x1="561" y1="158" x2="1059" y2="158"/>
+  <text class="td-key" x="615" y="182">"P1"</text>
+  <text class="td" x="765" y="182">"Pen"</text>
+  <text class="td" x="935" y="182">5.0</text>
+
+  <line class="row-line" x1="561" y1="192" x2="1059" y2="192"/>
+  <text class="td-key" x="615" y="216">"P2"</text>
+  <text class="td" x="765" y="216">"Book"</text>
+  <text class="td" x="935" y="216">12.0</text>
+
+  <line class="row-line" x1="561" y1="226" x2="1059" y2="226"/>
+  <text class="subtitle" x="645" y="248" font-style="italic">(No "P9" in products table)</text>
+
+  <!-- MERGE ARROW + CODE PILL -->
+  <line x1="270" y1="258" x2="270" y2="296" stroke="#3b82f6" stroke-width="2.5"/>
+  <line x1="810" y1="258" x2="810" y2="296" stroke="#3b82f6" stroke-width="2.5"/>
+  <line x1="270" y1="296" x2="810" y2="296" stroke="#3b82f6" stroke-width="2.5"/>
+  <line x1="550" y1="296" x2="550" y2="342" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect class="code-pill" x="265" y="276" width="570" height="38" rx="19"/>
+  <text class="code-text" x="550" y="300" text-anchor="middle">pd.merge(df_orders, df_products, on="product_id", how="left")</text>
+
+  <!-- BOTTOM TABLE: merged -->
+  <rect class="card" x="40" y="352" width="1020" height="175" rx="12"/>
+  <path d="M40 364 a12 12 0 0 1 12 -12 h996 a12 12 0 0 1 12 12 v26 h-1020 z" class="header-merged"/>
+  <text class="th" x="58" y="376">merged (Result DataFrame)</text>
+
+  <!-- merged column headers -->
+  <rect x="41" y="390" width="1018" height="32" fill="#0f172a" opacity="0.5"/>
+  <text class="th" x="62" y="411">order_id</text>
+  <text class="th" x="195" y="411" fill="#93c5fd">product_id</text>
+  <text class="th" x="340" y="411">qty</text>
+  <text class="th" x="450" y="411">name</text>
+  <text class="th" x="600" y="411">price</text>
+  <text class="th" x="750" y="411" fill="#34d399">qty * price</text>
+  <text class="th" x="920" y="411">status</text>
+
+  <!-- merged row 1 -->
+  <line class="row-line" x1="41" y1="422" x2="1059" y2="422"/>
+  <rect class="row-ok" x="41" y="422" width="1018" height="34"/>
+  <text class="td" x="85" y="444">1</text>
+  <text class="td-key" x="215" y="444">"P1"</text>
+  <text class="td" x="350" y="444">2</text>
+  <text class="td" x="450" y="444">"Pen"</text>
+  <text class="td" x="600" y="444">5.0</text>
+  <text class="td-rev" x="760" y="444">10.0</text>
+  <rect x="910" y="428" width="90" height="22" rx="11" fill="#065f46"/>
+  <text class="badge-text" x="955" y="443" text-anchor="middle">Matched</text>
+
+  <!-- merged row 2 -->
+  <line class="row-line" x1="41" y1="456" x2="1059" y2="456"/>
+  <rect class="row-ok" x="41" y="456" width="1018" height="34"/>
+  <text class="td" x="85" y="478">2</text>
+  <text class="td-key" x="215" y="478">"P2"</text>
+  <text class="td" x="350" y="478">1</text>
+  <text class="td" x="450" y="478">"Book"</text>
+  <text class="td" x="600" y="478">12.0</text>
+  <text class="td-rev" x="760" y="478">12.0</text>
+  <rect x="910" y="462" width="90" height="22" rx="11" fill="#065f46"/>
+  <text class="badge-text" x="955" y="477" text-anchor="middle">Matched</text>
+
+  <!-- merged row 3 -->
+  <line class="row-line" x1="41" y1="490" x2="1059" y2="490"/>
+  <rect class="row-warn" x="41" y="490" width="1018" height="36"/>
+  <text class="td" x="85" y="512">3</text>
+  <text class="td-key-warn" x="215" y="512">"P9"</text>
+  <text class="td" x="350" y="512">3</text>
+  <text class="td-nan" x="450" y="512">NaN</text>
+  <text class="td-nan" x="600" y="512">NaN</text>
+  <text class="td-nan" x="760" y="512">NaN</text>
+  <rect x="910" y="496" width="108" height="22" rx="11" fill="#92400e"/>
+  <text class="badge-text" x="964" y="511" text-anchor="middle">Unmatched</text>
+
+  <!-- SUMMARY PILLS AT BOTTOM -->
+  <rect x="40" y="546" width="320" height="44" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text class="td" x="65" y="573">matched_rows: <tspan font-weight="700" fill="#34d399">2</tspan></text>
+
+  <rect x="390" y="546" width="320" height="44" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text class="td" x="415" y="573">unmatched_count: <tspan font-weight="700" fill="#fbbf24">1</tspan></text>
+
+  <rect x="740" y="546" width="320" height="44" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+  <text class="td" x="765" y="573">total_revenue: <tspan font-weight="700" fill="#60a5fa">22.0</tspan></text>
+</svg>
